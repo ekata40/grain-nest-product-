@@ -26,7 +26,8 @@ export default function MetaPixel() {
   useEffect(() => {
     if (!ready || !pathname || lastTrackedPath.current === pathname) return;
 
-    const { fbq } = window as Window & { fbq: (command: 'track', event: 'PageView') => void };
+    const { fbq } = window as typeof window & { fbq?: (command: 'track', event: 'PageView') => void };
+    if (!fbq) return;
     fbq('track', 'PageView');
     lastTrackedPath.current = pathname;
   }, [pathname, ready]);

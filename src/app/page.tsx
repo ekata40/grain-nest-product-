@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Gallery from '@/components/Gallery';
 import PurchaseCard from '@/components/PurchaseCard';
 import BrandLogo from '@/components/BrandLogo';
+import OrderNowLink from '@/components/OrderNowLink';
 import { product } from '@/lib/product';
 
 const trust = [{ icon: '₨', label: 'Pay on delivery' }, { icon: '↗', label: 'Delivery arranged after confirmation' }, { icon: '♡', label: 'Friendly order support' }];
@@ -12,7 +13,7 @@ export default function HomePage() {
     <header className="container flex h-[76px] items-center justify-between">
       <BrandLogo />
       <nav className="hidden items-center gap-8 sm:flex"><a className="nav-link" href="#details">The dispenser</a><a className="nav-link" href="#benefits">Benefits</a><a className="nav-link" href="#faq">FAQ</a></nav>
-      <a className="btn-primary !px-4 !py-3" href="#order">Order Now <span aria-hidden="true">→</span></a>
+      <OrderNowLink className="btn-primary !px-4 !py-3" href="#order" />
     </header>
 
     <section className="container grid items-center gap-10 pb-16 pt-8 md:grid-cols-[.95fr_1.05fr] md:gap-16 md:pb-24 md:pt-12">
@@ -37,7 +38,7 @@ export default function HomePage() {
       <div className="grid items-start gap-8 md:grid-cols-[1fr_.85fr] md:gap-12"><Gallery/><div id="order" className="md:sticky md:top-8"><PurchaseCard/><p className="mt-4 text-center text-xs text-[#85877e]">A sales representative will call to confirm your order.</p></div></div>
     </div></section>
 
-    <section className="bg-[#f0f1e9] py-20"><div className="container grid items-center gap-10 md:grid-cols-[.85fr_1.15fr]"><div className="relative aspect-square overflow-hidden rounded-xl"><Image src={product.images[0]} alt="Grain dispenser helping organize the kitchen counter" fill className="img-cover" sizes="(max-width: 700px) 100vw, 45vw" /></div><div><p className="eyebrow">Storage that works for your routine</p><h2 className="display mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">A place for the foods you reach for every day.</h2><p className="mt-4 text-sm leading-7 text-[#73776d]">A rotating carousel brings multiple dry-food compartments into one handy footprint. Keep frequently used staples together and dispense from the front when it is time to cook.</p><a className="btn-primary mt-6" href="#order">Order Now <span aria-hidden="true">→</span></a></div></div></section>
+    <section className="bg-[#f0f1e9] py-20"><div className="container grid items-center gap-10 md:grid-cols-[.85fr_1.15fr]"><div className="relative aspect-square overflow-hidden rounded-xl"><Image src={product.images[0]} alt="Grain dispenser helping organize the kitchen counter" fill className="img-cover" sizes="(max-width: 700px) 100vw, 45vw" /></div><div><p className="eyebrow">Storage that works for your routine</p><h2 className="display mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">A place for the foods you reach for every day.</h2><p className="mt-4 text-sm leading-7 text-[#73776d]">A rotating carousel brings multiple dry-food compartments into one handy footprint. Keep frequently used staples together and dispense from the front when it is time to cook.</p><OrderNowLink className="btn-primary mt-6" href="#order" /></div></div></section>
 
     <section id="benefits" className="section-pad"><div className="container"><div className="mx-auto max-w-[600px] text-center"><p className="eyebrow">The little things add up</p><h2 className="display mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Make pantry time feel simpler.</h2></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{product.benefits.map((b,i)=><article key={b.title} className="rounded-lg border border-[#e9e7de] bg-white p-5"><div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f0f2eb] text-xl text-[#63714e]">{b.icon}</div><h3 className="mt-4 text-sm font-bold">{b.title}</h3><p className="mt-2 text-xs leading-6 text-[#797d73]">{b.text}</p></article>)}</div></div></section>
 

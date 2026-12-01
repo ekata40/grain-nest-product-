@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { product } from '@/lib/product';
+import OrderNowLink from './OrderNowLink';
 
 export function formatNpr(amount: number) {
   return new Intl.NumberFormat('en-NP', { style: 'currency', currency: 'NPR', maximumFractionDigits: 0 }).format(amount);
@@ -18,7 +19,7 @@ export default function PurchaseCard({ compact = false }: { compact?: boolean })
     {product.deliveryFee > 0 && <p className="mt-1 text-xs text-[#777b70]">Delivery: {formatNpr(product.deliveryFee)}</p>}
     <div className="mt-5 flex items-center justify-between"><span className="text-sm font-semibold">Quantity</span><div className="flex items-center rounded border border-[#e5e5dc]"><button aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-3 py-2">−</button><span className="min-w-8 text-center text-sm">{quantity}</span><button aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)} className="px-3 py-2">+</button></div></div>
     <div className="mt-4 flex justify-between border-t border-dashed border-[#e4e4dc] pt-4 text-sm"><span className="text-[#777b70]">Estimated total</span><strong>{total ? formatNpr(total) : 'Set price in src/lib/product.ts'}</strong></div>
-    <a className="btn-primary mt-5 w-full" href={orderUrl}>Order Now <span aria-hidden="true">→</span></a>
+    <OrderNowLink className="btn-primary mt-5 w-full" href={orderUrl} />
     <p className="mt-3 text-center text-[11px] text-[#85877e]">No online payment · Pay on delivery</p>
   </div>;
 }

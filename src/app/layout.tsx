@@ -17,6 +17,8 @@ const metaPixelScript = `
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
+  // Next.js route changes are tracked explicitly by the MetaPixel component.
+  fbq.disablePushState = true;
   fbq('init', '${metaPixelId}');
   fbq('track', 'PageView');
   window.grainNestPixelPath = window.location.pathname;

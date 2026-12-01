@@ -9,6 +9,11 @@ export const metadata: Metadata = {
 };
 
 const metaPixelScript = `
+  (function () {
+  // The layout script can be evaluated again in the same document.
+  if (window.grainNestPixelPath !== undefined) return;
+  window.grainNestPixelPath = window.location.pathname;
+
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -21,7 +26,7 @@ const metaPixelScript = `
   fbq.disablePushState = true;
   fbq('init', '${metaPixelId}');
   fbq('track', 'PageView');
-  window.grainNestPixelPath = window.location.pathname;
+  })();
 `;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
